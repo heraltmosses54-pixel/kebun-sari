@@ -56,6 +56,16 @@ export function drawPlant(ctx, r, bed) {
   const def = CROPS[bed.crop];
   const cx = r.x + r.w / 2;
   const baseY = r.plantY + 2;
+  // Plants drawn 1.55x so a full bed reads full, not a sprout on a hill.
+  ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.scale(1.55, 1.55);
+  ctx.translate(-cx, -baseY);
+  drawPlantBody(ctx, r, bed, def, cx, baseY);
+  ctx.restore();
+}
+
+function drawPlantBody(ctx, r, bed, def, cx, baseY) {
   const stage = bed.withered ? -1 : stageOf(bed);
   if (stage === -1) {
     // Withered: brown drooping stem.

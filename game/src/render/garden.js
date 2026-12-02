@@ -1,7 +1,7 @@
 // Garden canvas: green land, soil mounds, bed tags, moisture bars, status lines.
 // Flat vector, warm earth palette. The beds are the hero — nothing covers them.
 // The whole land is grass; the dirt mounds sit ON it, never floating.
-import { PALETTE } from '../config.js';
+import { PALETTE, CROPS } from '../config.js';
 import { createRandom } from '../random.js';
 import { bedRect, canvasDims } from './geometry.js';
 import { drawPlant, drawWeed, drawUlat } from './plants.js';
@@ -70,8 +70,8 @@ function drawBed(ctx, state, index) {
   ctx.fillText(`Bedeng ${index + 1}`, r.x + 16, r.y + 15);
   // Crop + stage status, top-right.
   if (bed.crop) {
-    const label = bed.withered ? 'LAYU' : bed.sick > 0 ? 'SAKIT!' : isMature(bed) ? 'MATANG!' : STAGE_LABEL[stageOf(bed)];
-    ctx.fillStyle = bed.withered ? '#7f8c8d' : bed.sick > 0 ? '#c0392b' : isMature(bed) ? '#d4a017' : '#4a2f1d';
+    const label = `${CROPS[bed.crop].name} · ${bed.withered ? 'LAYU' : bed.sick > 0 ? 'SAKIT!' : isMature(bed) ? 'MATANG!' : STAGE_LABEL[stageOf(bed)]}`;
+    ctx.fillStyle = bed.withered ? '#7f8c8d' : bed.sick > 0 ? '#c0392b' : isMature(bed) ? '#9a6b00' : '#4a2f1d';
     ctx.font = 'bold 13px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(label, r.x + r.w - 10, r.y + 15);
