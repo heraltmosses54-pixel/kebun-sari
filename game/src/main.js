@@ -16,6 +16,7 @@ import { startFastForward, stopFastForward, updateFastForward } from './fastforw
 import { renderTopbar } from './ui/topbar.js';
 import { renderShop } from './ui/shop.js';
 import { renderBag } from './ui/bag.js';
+import { renderCalStrip } from './ui/calendar.js';
 import { openPopup, closePopup, showWarn, showSummary } from './ui/popups.js';
 import { showBanner, showToast, announce } from './ui/feedback.js';
 import { firstGesture, setMuted, updateWeatherSound } from './audio.js';
@@ -69,6 +70,7 @@ const game = {
 
 function refreshAll() {
   renderTopbar(game);
+  renderCalStrip(game);
   renderShop(game);
   renderBag(game);
   updateWeatherSound(state);
