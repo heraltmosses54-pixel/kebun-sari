@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Sari — Kebun Warung Keluarga</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div id="banner">
+      <h1>🌿 KEBUN SARI</h1>
+      <p class="tagline">Kebun warung keluarga · 5 tanaman · 6 musim · 365 hari · target 10.000 koin</p>
+    </div>
+    <div id="topbar">
+      <span class="stat">🪙 <b id="coins">40</b> koin</span>
+      <span class="stat" id="dayLabel">Hari 1/365</span>
+      <span class="stat" id="dateLabel">1 Januari</span>
+      <button id="seasonPill" class="pill" title="Klik untuk info musim">Musim: <b id="seasonName">Musim Hujan</b> ⓘ</button>
+      <button id="calBtn" class="iconbtn" title="Kalender Musim">📅 Kalender</button>
+      <span class="stat" id="weatherLabel">Cuaca: Cerah ☀️</span>
+      <span class="stat" id="guideLabel">Target bulan: 500</span>
+      <button id="muteBtn" class="iconbtn" title="Suara">🔊</button>
+      <button id="helpBtn" class="iconbtn" title="Cara main">❓ Cara main</button>
+    </div>
+    <div id="seasonInfo" class="hidden"></div>
+    <div id="ffrow">
+      <span class="fflabel">Lewati hari:</span>
+      <button id="ff3" class="ffbtn">⏩ +3 hari</button>
+      <button id="ff6" class="ffbtn">⏩ +6 hari</button>
+      <button id="ff8" class="ffbtn">⏩ +8 hari</button>
+      <button id="ffStop" class="ffbtn hidden">⏹ Batal</button>
+      <button id="endDayBtn" class="ffbtn primary">🌙 Akhiri hari</button>
+    </div>
+  </header>
+
+  <div id="tools" role="toolbar" aria-label="Alat kebun">
+    <button class="tool selected" data-tool="siram" title="Siram (W)">🚿 Siram <kbd>W</kbd></button>
+    <button class="tool" data-tool="panen" title="Panen dengan Celurit (C)">🌙 Panen <kbd>C</kbd></button>
+    <button class="tool" data-tool="sabit" title="Potong gulma (S)">⚔️ Sabit <kbd>S</kbd></button>
+    <button class="tool" data-tool="kompos" title="Beri kompos (K)">🍂 Kompos <kbd>K</kbd></button>
+    <button class="tool" data-tool="tangan" title="Usir ulat (U)">✋ Tangan <kbd>U</kbd></button>
+  </div>
+  <div id="hintbar">Klik benih di Tas / Beli Bibit → benih di tangan → klik bedeng untuk menanam. Siram tiap hari, panen saat matang, jual di Hari Pasar (tanggal 12–15) untuk harga ×1,5.</div>
+
+  <main id="stage">
+    <section id="left">
+      <div id="gardenWrap">
+        <canvas id="garden" width="920" height="640" aria-label="Kebun Sari: enam bedeng tanaman"></canvas>
+        <div id="inhand" class="hidden"></div>
+        <div id="bannerBox" class="hidden"></div>
+      </div>
+      <div id="popupbtns">
+        <button class="pbtn" data-popup="calendar">📅 Kalender</button>
+        <button class="pbtn" data-popup="bag">🎒 Tas</button>
+        <button class="pbtn" data-popup="shop">🌱 Beli Bibit</button>
+        <button class="pbtn" data-popup="prices">💰 Harga Pasar</button>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="shopPanel">
+        <h2>Beli Bibit <button id="pricesBtn" class="smallbtn">💰 Harga</button></h2>
+        <div id="shopGrid"></div>
+      </section>
+      <section class="panel" id="bagPanel">
+        <h2>🎒 Tas <span id="bagCount"></span></h2>
+        <div id="bagCols">
+          <div class="bagcol"><h3>🌱 Benih</h3><div id="bagSeeds"></div></div>
+          <div class="bagcol"><h3>🥕 Hasil</h3><div id="bagHarvest"></div></div>
+          <div class="bagcol"><h3>🍂 Kompos</h3><div id="bagCompost"></div></div>
+        </div>
+        <button id="sellBtn" class="primary">💰 Jual Isi Tas</button>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="popup" class="hidden"><div class="popupbox"><button id="popupClose" class="xbtn">✕</button><h2 id="popupTitle"></h2><div id="popupBody"></div></div></div>
+<div id="warn" class="hidden"><div class="popupbox warnbox"><h2>⚠️ Peringatan!</h2><div id="warnBody"></div><button id="warnOk" class="primary">Mengerti</button></div></div>
+<div id="summary" class="hidden"><div class="popupbox"><h2 id="sumTitle">Ringkasan Hari</h2><div id="sumBody"></div><button id="sumOk" class="primary">Lanjut</button></div></div>
+<div id="toast" class="hidden"></div>
+
+<div id="titleOverlay" class="overlay">
+  <div class="overlaycard">
+    <h1>🌿 KEBUN SARI</h1>
+    <p class="sub">Kebun warung keluarga di belakang toko — tanam, siram, panen, jual.</p>
+    <p class="counts">5 tanaman · 6 musim · 365 hari · 12 Hari Pasar · target <b>10.000 koin</b></p>
+    <p class="how">Mulai dengan 40 koin — beli benih sendiri, tanam di bedeng, siram tiap hari.
+    Musim memberi bonus +30–40% untuk satu tanaman. Jual di tanggal 12–15 untuk harga ×1,5.
+    Awas ulat dan gulma!</p>
+    <button id="startBtn" class="primary big">▶ Mulai Berkebun</button>
+    <p class="keys">Klik / ketuk untuk main · 1–5 pegang benih · W siram · C panen · S sabit · U tangan · Esc batal</p>
+  </div>
+</div>
+
+<div id="overOverlay" class="overlay hidden">
+  <div class="overlaycard">
+    <h1 id="overTitle">🌾 Panen Terakhir</h1>
+    <p id="finalCoins" class="bigcoins"></p>
+    <p id="finalStats"></p>
+    <button id="restartBtn" class="primary big">↻ Main Lagi</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
