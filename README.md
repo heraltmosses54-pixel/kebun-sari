@@ -2,7 +2,7 @@
 [![Rank](https://make.fun/badge/best-gardening-game-20261201-2200/heraltmosses54-pixel/kebun-sari/rank.svg)](https://make.fun/c/best-gardening-game-20261201-2200)
 [![Reward](https://make.fun/badge/best-gardening-game-20261201-2200/heraltmosses54-pixel/kebun-sari/reward.svg)](https://make.fun/c/best-gardening-game-20261201-2200)
 
-# KEBUN SARI — kebun warung keluarga
+# KEBUN SARI — 5 crops · 6 seasons · 365 days · monthly market days · pests, weeds & weather
 
 Grow kangkung, bayam, tomat, cabai and terong across a full year behind the
 family shop: **5 tanaman · 6 musim · 365 hari · 12 Hari Pasar · target 10.000 koin**.
